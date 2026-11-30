@@ -3,12 +3,12 @@
 (function () {
   'use strict';
   var kn = {
-    "cm.title": "ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳು", "cm.reply": "ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿ", "cm.name": "ಹೆಸರು", "cm.comment": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ", "cm.like": "ಇಷ್ಟ", "cm.ph": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ, ಯೋಚನೆ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ…", "cm.submit": "ಕಳುಹಿಸಿ", "cm.sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
+    "cm.title": "ಓದುಗರ ಅಭಿಪ್ರಾಯಗಳು", "cm.admin": "Admin", "cm.reply": "ಪ್ರತಿಕ್ರಿಯೆ ನೀಡಿ", "cm.name": "ಹೆಸರು", "cm.comment": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ", "cm.like": "ಇಷ್ಟ", "cm.ph": "ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ, ಯೋಚನೆ ಅಥವಾ ಪ್ರಶ್ನೆಯನ್ನು ಇಲ್ಲಿ ಬರೆಯಿರಿ…", "cm.submit": "ಕಳುಹಿಸಿ", "cm.sending": "ಕಳುಹಿಸಲಾಗುತ್ತಿದೆ…",
     "cm.none": "ಇನ್ನೂ ಯಾವುದೇ ಅಭಿಪ್ರಾಯಗಳಿಲ್ಲ. ಮೊದಲಿಗರಾಗಿ ಬರೆಯಿರಿ!", "cm.ok": "ಧನ್ಯವಾದಗಳು! ನಿಮ್ಮ ಅಭಿಪ್ರಾಯ ಸ್ವೀಕರಿಸಲಾಗಿದೆ; ಅನುಮೋದನೆಯ ನಂತರ ಇಲ್ಲಿ ಕಾಣಿಸುತ್ತದೆ.", "cm.fail": "ಕ್ಷಮಿಸಿ, ಕಳುಹಿಸಲಾಗಲಿಲ್ಲ. ದಯವಿಟ್ಟು ನಂತರ ಪ್ರಯತ್ನಿಸಿ.", "cm.notconf": "ಬ್ಯಾಕ್‌ಎಂಡ್ ಸೇವೆ ಇನ್ನೂ ಸಂಪರ್ಕಗೊಂಡಿಲ್ಲ. ದಯವಿಟ್ಟು ಸೈಟ್ ನಿರ್ವಾಹಕರನ್ನು ಸಂಪರ್ಕಿಸಿ.",
     "cm.e.req": "ಇದು ಕಡ್ಡಾಯ.", "cm.e.name": "ಹೆಸರು 3 ರಿಂದ 30 ಅಕ್ಷರಗಳಿರಬೇಕು.", "cm.e.chars": "ಅಕ್ಷರಗಳು ಮತ್ತು ಖಾಲಿ ಜಾಗ ಮಾತ್ರ ಅನುಮತಿ; ವಿಶೇಷ ಚಿಹ್ನೆಗಳು ಬೇಡ.", "cm.e.text": "ಅಭಿಪ್ರಾಯ 3 ರಿಂದ 500 ಅಕ್ಷರಗಳಿರಬೇಕು."
   };
   var en = {
-    "cm.title": "Reader comments", "cm.reply": "Leave a Reply", "cm.name": "Name", "cm.comment": "Your comment", "cm.like": "Like", "cm.ph": "Write your comment, thoughts or question here…", "cm.submit": "Submit", "cm.sending": "Sending…",
+    "cm.title": "Reader comments", "cm.admin": "Admin", "cm.reply": "Leave a Reply", "cm.name": "Name", "cm.comment": "Your comment", "cm.like": "Like", "cm.ph": "Write your comment, thoughts or question here…", "cm.submit": "Submit", "cm.sending": "Sending…",
     "cm.none": "No comments yet. Be the first to write one!", "cm.ok": "Thank you! Your comment has been received and will appear here after approval.", "cm.fail": "Sorry, we could not submit it. Please try again later.", "cm.notconf": "The backend service is not connected yet. Please contact the site admin.",
     "cm.e.req": "This field is required.", "cm.e.name": "Name must be 3 to 30 characters.", "cm.e.chars": "Only letters and spaces are allowed; no special characters.", "cm.e.text": "Comment must be 3 to 500 characters."
   };
@@ -32,6 +32,7 @@
       B.paged(box, list, 5, function (c) {
         var liked = isLiked(c.id), n = +c.likes || 0;
         return '<article class="cm"><span class="cm-av"><i class="bi bi-person-circle"></i></span><div class="cm-b"><div class="cm-h"><strong>' + esc(c.name) + '</strong>' + (c.date ? '<small><i class="bi bi-clock"></i> ' + esc(c.date) + '</small>' : '') + '</div><p><i class="bi bi-chat-quote-fill"></i>' + esc(c.comment).replace(/\n/g, '<br>') + '</p>' +
+          (c.reply ? '<div class="cm-reply"><div class="cm-h"><strong><i class="bi bi-patch-check-fill"></i>' + esc(t('cm.admin')) + '</strong>' + (c.replyDate ? '<small><i class="bi bi-clock"></i> ' + esc(c.replyDate) + '</small>' : '') + '</div><p>' + esc(c.reply).replace(/\n/g, '<br>') + '</p></div>' : '') +
           (c.id ? '<button type="button" class="cm-like' + (liked ? ' liked' : '') + '" data-id="' + esc(c.id) + '"' + (liked ? ' disabled' : '') + ' aria-label="' + esc(t('cm.like')) + '"><i class="bi ' + (liked ? 'bi-heart-fill' : 'bi-heart') + '"></i><span>' + n + '</span></button>' : '') + '</div></article>';
       }, 'list');
     }
