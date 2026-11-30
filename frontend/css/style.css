@@ -763,9 +763,17 @@ main>.block>.wrap>.acc-tools,.g-main>.acc-tools{margin-bottom:12px}
 .says-av:has(img) i{visibility:hidden}
 
 /* ---- Batch 18: admin reply under a comment ---- */
-.cm-reply{margin:8px 0 6px;padding:8px 12px;background:var(--cream-2);border-left:3px solid var(--saffron-d);border-radius:0 12px 12px 0}
-.cm-reply .cm-h{margin-bottom:2px}
-.cm-reply .cm-h strong{display:inline-flex;align-items:center;gap:5px}
-.cm-reply .cm-h strong i{color:var(--saffron-d);display:block;width:1em;height:1em;line-height:1;margin:0}
-.cm-reply p{margin:0;line-height:1.65}
-.cm-reply p i{display:none}
+.cm-admin{margin:8px 0 6px;padding:8px 12px;background:var(--cream-2);border-left:3px solid var(--saffron-d);border-radius:0 12px 12px 0}
+.cm-admin .cm-h{margin-bottom:2px}
+.cm-admin .cm-h strong{display:inline-flex;align-items:center;gap:5px}
+.cm-admin .cm-h strong i{color:var(--saffron-d);display:block;width:1em;height:1em;line-height:1;margin:0}
+.cm-admin p{margin:0;line-height:1.65}
+.cm-admin p i{display:none}
+
+/* ---- Batch 19: What people says? (stacked cards) ---- */
+#opinBox .cm-list{max-width:820px;margin:0 auto;gap:12px}
+#opinBox .pager{max-width:820px;margin:18px auto 0}
+.qcard.opin{padding:14px 16px 12px}
+.qcard.opin .qcard-i{display:block;width:1em;height:1em;font-size:1.7rem;line-height:1}
+.qcard.opin .says-msg{margin:4px 0 6px;line-height:1.75;color:var(--ink)}
+.qcard.opin .says-by-wrap{margin-top:8px}
