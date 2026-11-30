@@ -761,3 +761,11 @@ main>.block>.wrap>.acc-tools,.g-main>.acc-tools{margin-bottom:12px}
 .says-av img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;background:#fff;display:block}
 .says-av.noimg i,.says-av:not(:has(img)) i{display:block}
 .says-av:has(img) i{visibility:hidden}
+
+/* ---- Batch 18: admin reply under a comment ---- */
+.cm-reply{margin:8px 0 6px;padding:8px 12px;background:var(--cream-2);border-left:3px solid var(--saffron-d);border-radius:0 12px 12px 0}
+.cm-reply .cm-h{margin-bottom:2px}
+.cm-reply .cm-h strong{display:inline-flex;align-items:center;gap:5px}
+.cm-reply .cm-h strong i{color:var(--saffron-d);display:block;width:1em;height:1em;line-height:1;margin:0}
+.cm-reply p{margin:0;line-height:1.65}
+.cm-reply p i{display:none}
