@@ -1,0 +1,23 @@
+{
+ "_help": "Add one object per person in 'items'. Fields: 'name', 'profession', 'place', 'message', 'image'. Each can be plain text or {\"kn\":\"..\",\"en\":\"..\"}. 'image' is just a file name placed in images/people-opinion-about-mm (e.g. \"ramesh.jpg\"); a person icon is shown if empty/missing. NEW LINES: write \\n inside 'message' (or give an array of lines). DOUBLE QUOTES: write \\\" inside the text; quoted text is shown in bold.",
+ "_example": {
+  "name": {
+   "kn": "ಹೆಸರು",
+   "en": "Name"
+  },
+  "profession": {
+   "kn": "ವೃತ್ತಿ",
+   "en": "Profession"
+  },
+  "place": {
+   "kn": "ಮೈಸೂರು",
+   "en": "Mysuru"
+  },
+  "message": {
+   "kn": "ಅಭಿಪ್ರಾಯ…\n\"ಮುಖ್ಯ ಮಾತು\"",
+   "en": "Opinion…\n\"key words\""
+  },
+  "image": "ramesh.jpg"
+ },
+ "items": []
+}
