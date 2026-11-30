@@ -32,7 +32,7 @@
       B.paged(box, list, 5, function (c) {
         var liked = isLiked(c.id), n = +c.likes || 0;
         return '<article class="cm"><span class="cm-av"><i class="bi bi-person-circle"></i></span><div class="cm-b"><div class="cm-h"><strong>' + esc(c.name) + '</strong>' + (c.date ? '<small><i class="bi bi-clock"></i> ' + esc(c.date) + '</small>' : '') + '</div><p><i class="bi bi-chat-quote-fill"></i>' + esc(c.comment).replace(/\n/g, '<br>') + '</p>' +
-          (c.reply ? '<div class="cm-reply"><div class="cm-h"><strong><i class="bi bi-patch-check-fill"></i>' + esc(t('cm.admin')) + '</strong>' + (c.replyDate ? '<small><i class="bi bi-clock"></i> ' + esc(c.replyDate) + '</small>' : '') + '</div><p>' + esc(c.reply).replace(/\n/g, '<br>') + '</p></div>' : '') +
+          (c.reply ? '<div class="cm-admin"><div class="cm-h"><strong><i class="bi bi-patch-check-fill"></i>' + esc(t('cm.admin')) + '</strong>' + (c.replyDate ? '<small><i class="bi bi-clock"></i> ' + esc(c.replyDate) + '</small>' : '') + '</div><p>' + esc(c.reply).replace(/\n/g, '<br>') + '</p></div>' : '') +
           (c.id ? '<button type="button" class="cm-like' + (liked ? ' liked' : '') + '" data-id="' + esc(c.id) + '"' + (liked ? ' disabled' : '') + ' aria-label="' + esc(t('cm.like')) + '"><i class="bi ' + (liked ? 'bi-heart-fill' : 'bi-heart') + '"></i><span>' + n + '</span></button>' : '') + '</div></article>';
       }, 'list');
     }
